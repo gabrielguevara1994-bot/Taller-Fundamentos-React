@@ -1,7 +1,6 @@
 import './App.css';
 import { useState } from 'react';
 
-// Parte 2 y Parte 3: Componente Pelicula con prop "titulo" y estado con useState para marcar favorita
 function Pelicula({ titulo }) {
   const [esFavorita, setEsFavorita] = useState(false);
 
@@ -20,7 +19,7 @@ function Pelicula({ titulo }) {
         justifyContent: 'space-between',
         userSelect: 'none'
       }}
-      // Al hacer clic en la película, invierte el estado de esFavorita
+      
       onClick={() => setEsFavorita(!esFavorita)}
     >
       <h3 style={{ margin: 0, fontSize: '1.1rem' }}>
@@ -36,7 +35,6 @@ function Pelicula({ titulo }) {
 
 // Componente Principal
 function App() {
-  // Parte 4: Array de peliculas iniciales con al menos 4 títulos
   const [peliculas, setPeliculas] = useState([
     'Interestelar',
     'El Padrino',
@@ -44,10 +42,8 @@ function App() {
     'Spider-Man: Across the Spider-Verse'
   ]);
 
-  // Parte 5: Estado para el input controlado
   const [nuevaPelicula, setNuevaPelicula] = useState('');
 
-  // Función para agregar nuevas películas a la lista
   const agregarPelicula = () => {
     if (nuevaPelicula.trim() !== '') {
       setPeliculas([...peliculas, nuevaPelicula]);
@@ -57,10 +53,8 @@ function App() {
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px', maxWidth: '500px', margin: '0 auto', color: '#fff' }}>
-      {/* Parte 1: Título h1 */}
       <h1>Mis Películas Favoritas</h1>
 
-      {/* Parte 5: Input controlado y botón para añadir nuevas películas */}
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
         <input
           type="text"
@@ -91,7 +85,6 @@ function App() {
         </button>
       </div>
 
-      {/* Parte 4: Renderizado de la lista usando map() */}
       <div style={{ marginTop: '10px' }}>
         {peliculas.map((pelicula, index) => (
           <Pelicula key={index} titulo={pelicula} />
